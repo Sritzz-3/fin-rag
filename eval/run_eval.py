@@ -6,6 +6,7 @@ from pathlib import Path
 from src.rag.naive import answer
 
 K = int(sys.argv[1]) if len(sys.argv) > 1 else 5
+MODE = sys.argv[2] if len(sys.argv) > 2 else "dense"
 NUM = re.compile(r"\d[\d,]*\.?\d*")
 CITE = re.compile(r"FY(\d{4})\s*,?\s*p\.\s?(\d+)")
 
@@ -23,7 +24,7 @@ rows = []
 for line in open("eval/gold_set.jsonl"):
     q = json.loads(line)
     t0 = time.time()
-    ans, chunks = answer(q["question"], k=K)
+    ans, chunks = answer(q["question"], k=K, mode=MODE)
     secs = round(time.time() - t0, 1)
 
     ctx = norm(" ".join(c["text"] for c in chunks))
@@ -62,7 +63,7 @@ for line in open("eval/gold_set.jsonl"):
           "| correct:", row["correct"], "|", secs, "s", flush=True)
 
 Path("eval/results").mkdir(parents=True, exist_ok=True)
-json.dump(rows, open(f"eval/results/baseline_k{K}.json", "w"), indent=2, ensure_ascii=False)
+json.dump(rows, open(f"eval/results/{MODE}_k{K}.json", "w"), indent=2, ensure_ascii=False)
 
 
 def pct(xs):
@@ -73,7 +74,7 @@ ans_rows = [r for r in rows if r["gold"] != "NOT_FOUND"]
 un_rows = [r for r in rows if r["gold"] == "NOT_FOUND"]
 cv = [r["citation_valid"] for r in ans_rows if r["citation_valid"] is not None]
 
-print(f"\n===== BASELINE (dense only, k={K}) =====")
+print(f"\n===== RESULTS ({MODE}, k={K}) =====")
 print(f"Retrieval hit@{K}:     {pct([r['retrieval_hit'] for r in ans_rows])}")
 print(f"Answer correct:       {pct([r['correct'] for r in ans_rows])}")
 print(f"Correct refusals:     {pct([r['correct'] for r in un_rows])}")
