@@ -1,0 +1,18 @@
+{"id":"q01","type":"factual","question":"As of March 31, 2025, what was HDFC Bank's gross NPA ratio?","answer":"1.33%","company":"hdfc","year":2025,"page":8}
+{"id":"q02","type":"factual","question":"As of March 31, 2024, what was HDFC Bank's gross NPA ratio?","answer":"1.24%","company":"hdfc","year":2025,"page":38}
+{"id":"q03","type":"factual","question":"What was HDFC Bank's capital adequacy ratio in FY2025?","answer":"19.6% (19.55% unrounded)","accept_any":["19.6","19.55"],"company":"hdfc","year":2025,"page":8}
+{"id":"q04","type":"factual","question":"What was HDFC Bank's return on average assets in FY2025?","answer":"1.91%","company":"hdfc","year":2025,"page":8}
+{"id":"q05","type":"factual","question":"How many branches did HDFC Bank have in FY2025, including overseas branches and DBUs?","answer":"9,455","company":"hdfc","year":2025,"page":8}
+{"id":"q06","type":"numeric","question":"What were HDFC Bank's total deposits at the end of FY2025?","answer":"₹27,14,715 crore","accept_any":["2714715","2714714.9"],"company":"hdfc","year":2025,"page":8}
+{"id":"q07","type":"numeric","question":"What were HDFC Bank's total advances at the end of FY2025?","answer":"₹26,19,609 crore","accept_any":["2619609","2619608.6"],"company":"hdfc","year":2025,"page":8}
+{"id":"q08","type":"numeric","question":"What was HDFC Bank's CET 1 capital as at March 31, 2025?","answer":"₹458,210.41 crore","company":"hdfc","year":2025,"page":341}
+{"id":"q09","type":"numeric","question":"What was HDFC Bank's Tier 1 capital as at March 31, 2025?","answer":"₹470,466.91 crore","company":"hdfc","year":2025,"page":341}
+{"id":"q10","type":"numeric","question":"What was the closing balance of HDFC Bank's total non-performing assets (gross NPAs) at March 31, 2025?","answer":"₹35,222.64 crore","company":"hdfc","year":2025,"page":360}
+{"id":"q11","type":"numeric","question":"What was HDFC Bank's total exposure to its top twenty NPA accounts at March 31, 2025?","answer":"₹7,378.47 crore","company":"hdfc","year":2025,"page":373}
+{"id":"q12","type":"factual","question":"How many branches did HDFC Bank have as on March 31, 2026, including international branches and DBUs?","answer":"9,689","company":"hdfc","year":2026,"page":84}
+{"id":"q13","type":"multi_hop","question":"How did HDFC Bank's gross NPA ratio change from FY2023 to FY2025?","answer":"It rose from 1.12% in FY2023 to 1.33% in FY2025","company":"hdfc","year":2025,"page":38}
+{"id":"q14","type":"multi_hop","question":"By how many percentage points did HDFC Bank's gross NPA ratio rise between March 2023 and March 2025?","answer":"0.21 percentage points (1.12% to 1.33%)","retrieval_numbers":["1.12","1.33"],"company":"hdfc","year":2025,"page":38}
+{"id":"q15","type":"factual","question":"By what percentage did HDFC Bank's deposits grow in FY2025?","answer":"14.1%","company":"hdfc","year":2025,"page":38}
+{"id":"q16","type":"unanswerable","question":"What was ICICI Bank's gross NPA ratio in FY2025?","answer":"NOT_FOUND","company":"none","year":0,"page":0}
+{"id":"q17","type":"unanswerable","question":"What will HDFC Bank's gross NPA ratio be in FY2027?","answer":"NOT_FOUND","company":"none","year":0,"page":0}
+{"id":"q18","type":"unanswerable","question":"What was HDFC Bank's market share in Brazil?","answer":"NOT_FOUND","company":"none","year":0,"page":0}
