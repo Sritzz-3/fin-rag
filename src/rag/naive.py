@@ -2,6 +2,7 @@ import sys
 import ollama
 from src.retrieval.dense import retrieve as dense_retrieve
 from src.retrieval.hybrid import hybrid_retrieve
+from src.retrieval.rerank import rerank_retrieve
 
 SYSTEM = (
     "You answer questions about bank annual reports using ONLY the provided context. "
@@ -9,7 +10,7 @@ SYSTEM = (
     "If the context does not contain the answer, reply exactly: Not found in the documents."
 )
 
-RETRIEVERS = {"dense": dense_retrieve, "hybrid": hybrid_retrieve}
+RETRIEVERS = {"dense": dense_retrieve, "hybrid": hybrid_retrieve, "rerank": rerank_retrieve}
 
 
 def answer(question, k=5, where=None, model="qwen2.5:7b", mode="dense"):
