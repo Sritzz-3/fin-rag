@@ -1,3 +1,4 @@
+import sys
 from pathlib import Path
 import chromadb
 from sentence_transformers import SentenceTransformer
@@ -11,7 +12,10 @@ client = chromadb.PersistentClient(path="chroma_db")
 col = client.get_or_create_collection("fin_docs", metadata={"hnsw:space": "cosine"})
 
 BATCH = 16
-for pdf in sorted(Path("data/raw").glob("*.pdf")):
+names = sys.argv[1:]  # optional: only index these file names
+files = [Path("data/raw") / n for n in names] if names else sorted(Path("data/raw").glob("*.pdf"))
+
+for pdf in files:
     chunks = make_chunks(parse_pdf(pdf))
     sizes = sorted(ntok(c["text"]) for c in chunks)
     print(f"{pdf.name}: {len(chunks)} chunks | tokens min {sizes[0]}, "

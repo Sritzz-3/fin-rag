@@ -10,12 +10,13 @@ from src.retrieval.rerank import rerank_retrieve
 LLM = "qwen2.5:7b"
 
 SYSTEM = (
-    "You answer questions about bank annual reports using ONLY the numbered context chunks. "
+    "You answer questions about company annual reports using ONLY the numbered context chunks. "
     "After every fact, cite the chunk number in square brackets, for example: The ratio was 1.33% [2]. "
     "Never write page numbers or report names yourself. "
     "Copy numbers exactly as written in the chunk. "
-    "Each chunk header shows which report it comes from; a report also contains "
+    "Each chunk header shows the company and report year; a report also contains "
     "prior-year comparison columns, so read the column headers to pick the right date. "
+    "Never mix numbers from different companies. "
     "If the context does not contain the answer, reply exactly: Not found in the documents."
 )
 
@@ -24,6 +25,10 @@ MARCH = re.compile(r"\bMarch(?: 31,?)?\s+(\d{4})\b", re.I)
 BARE = re.compile(r"\b(20\d\d)\b")
 ALL_YEARS_HINT = re.compile(
     r"(?:last|past) (?:two|three|2|3) years|over the years|year[- ]on[- ]year|\byoy\b|\btrend\b", re.I)
+COMPANIES = {"hdfc": r"\bhdfc\b", "amex": r"\bamex\b|american express"}
+OTHER_ENTITIES = re.compile(
+    r"\b(icici|sbi|state bank of india|axis bank|kotak|barclays|jpmorgan|jp morgan|"
+    r"citibank|citigroup|bank of america|wells fargo|capital one)\b", re.I)
 CITE_N = re.compile(r"\[(\d+)\]")
 NUM = re.compile(r"\d[\d,]*\.?\d*")
 YEAR = re.compile(r"(?:19|20)\d\d")
@@ -40,17 +45,26 @@ def strip_dates(text):
     """Remove dates like 'March 31, 2025', 'FY25' and 'Q3' before checking numbers."""
     return DATES.sub(" ", text)
 
+
 # ---------- helpers ----------
-_years = None
+_cy = None
 
 
-def available_years():
-    global _years
-    if _years is None:
+def company_years():
+    """Which report years exist per company, e.g. {'hdfc': [2024, 2025, 2026], 'amex': [...]}"""
+    global _cy
+    if _cy is None:
         _, col = _load()
         metas = col.get(include=["metadatas"])["metadatas"]
-        _years = sorted({m["year"] for m in metas})
-    return _years
+        d = {}
+        for m in metas:
+            d.setdefault(m["company"], set()).add(m["year"])
+        _cy = {c: sorted(ys) for c, ys in d.items()}
+    return _cy
+
+
+def detect_companies(q):
+    return [c for c, p in COMPANIES.items() if re.search(p, q, re.I)]
 
 
 def detect_years(q):
@@ -95,7 +109,7 @@ def _grounded(value, ctx_vals):
 # ---------- graph ----------
 class State(TypedDict, total=False):
     question: str
-    report_years: List[int]
+    targets: List[dict]
     chunks: List[dict]
     answer: str
     issues: List[str]
@@ -106,27 +120,36 @@ class State(TypedDict, total=False):
 
 def plan_node(state):
     q = state["question"]
-    avail = available_years()
+    cy = company_years()
+    named = detect_companies(q)
+    if OTHER_ENTITIES.search(q) and not named:   # asks about a company we have no reports for
+        return {"targets": [], "status": "no_data", "attempts": 0, "issues": []}
+    companies = [c for c in named if c in cy] or list(cy)
     years = detect_years(q)
-    if len(years) >= 2:                       # "FY2023 to FY2025" -> include FY2024 too
+    if len(years) >= 2:                          # "FY2023 to FY2025" -> include FY2024 too
         years = list(range(min(years), max(years) + 1))
-    resolved = sorted({r for r in (resolve(y, avail) for y in years) if r})
-    if years and not resolved:
-        return {"report_years": [], "status": "no_data", "attempts": 0, "issues": []}
-    if not years and ALL_YEARS_HINT.search(q):
-        resolved = avail
-    return {"report_years": resolved, "attempts": 0, "issues": []}
+    targets = []
+    for c in companies:
+        avail = cy[c]
+        if years:
+            resolved = sorted({r for r in (resolve(y, avail) for y in years) if r})
+            targets += [{"company": c, "year": y} for y in resolved]
+        elif ALL_YEARS_HINT.search(q):
+            targets += [{"company": c, "year": y} for y in avail]
+        else:
+            targets.append({"company": c, "year": None})
+    if not targets:
+        return {"targets": [], "status": "no_data", "attempts": 0, "issues": []}
+    return {"targets": targets, "attempts": 0, "issues": []}
 
 
 def retrieve_node(state):
-    q, years = state["question"], state["report_years"]
+    q, targets = state["question"], state["targets"]
+    per = 5 if len(targets) == 1 else 3 if len(targets) <= 4 else 2
     chunks = []
-    if years:
-        per_year = 5 if len(years) == 1 else 3
-        for y in years:
-            chunks += rerank_retrieve(q, k=per_year, where={"year": y})
-    else:
-        chunks = rerank_retrieve(q, k=5)
+    for t in targets:
+        where = {k: v for k, v in t.items() if v is not None}
+        chunks += rerank_retrieve(q, k=per, where=where)
     return {"chunks": chunks}
 
 
@@ -162,7 +185,8 @@ def verify_node(state):
     good = [c for c in cited if 1 <= c <= len(chunks)]
     if good:
         ctx_vals = _numbers(" ".join(chunks[c - 1]["text"] for c in good)) | _numbers(q)
-        bad = sorted(v for v in _numbers(strip_dates(CITE_N.sub("", ans))) if not _grounded(v, ctx_vals))
+        bad = sorted(v for v in _numbers(strip_dates(CITE_N.sub("", ans)))
+                     if not _grounded(v, ctx_vals))
         if bad:
             issues.append(f"These numbers do not appear in the cited chunks: {bad}. "
                           "Use only figures written in the cited chunks.")
@@ -171,10 +195,10 @@ def verify_node(state):
 
 def finalize_node(state):
     if state.get("status") == "no_data":
-        return {"answer": "Not found in the documents (no report covers the year asked about)."}
+        return {"answer": "Not found in the documents (no report covers the company or year asked about)."}
     if state.get("issues"):
-            return {"answer": "Not found in the documents (could not produce a verified, cited answer).", 
-                    "status": "unverified", "raw_answer": state["answer"]}
+        return {"answer": "Not found in the documents (could not produce a verified, cited answer).",
+                "status": "unverified", "raw_answer": state["answer"]}
     ans, chunks = state["answer"], state["chunks"]
     if "not found in the documents" in ans.lower():
         return {"status": "refused"}
@@ -219,8 +243,8 @@ def run_agent(question, return_state=False):
 if __name__ == "__main__":
     import sys
     s = run_agent(sys.argv[1], return_state=True)
-    print("Report years searched:", s.get("report_years"),
-          "| status:", s.get("status"), "| attempts:", s.get("attempts"))
+    print("Searched:", s.get("targets"), "| status:", s.get("status"),
+          "| attempts:", s.get("attempts"))
     print("\nANSWER:\n", s["answer"])
     print("\nSOURCES:")
     for i, c in enumerate(s.get("chunks", []), 1):
