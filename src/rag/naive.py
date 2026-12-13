@@ -14,6 +14,9 @@ RETRIEVERS = {"dense": dense_retrieve, "hybrid": hybrid_retrieve, "rerank": rera
 
 
 def answer(question, k=5, where=None, model="qwen2.5:7b", mode="dense"):
+    if mode == "agent":
+        from src.agent.graph import run_agent
+        return run_agent(question)
     chunks = RETRIEVERS[mode](question, k, where)
     context = "\n\n".join(c["text"] for c in chunks)
     prompt = f"Context:\n{context}\n\nQuestion: {question}\nAnswer:"
