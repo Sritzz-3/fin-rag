@@ -17,6 +17,8 @@ SYSTEM = (
     "Each chunk header shows the company and report year; a report also contains "
     "prior-year comparison columns, so read the column headers to pick the right date. "
     "Never mix numbers from different companies. "
+    "Use period-end totals for the whole company from the main financial statements or summary tables; do not use average balances or figures for one division, segment or subsidiary unless the question asks for them. "
+    "For questions about change over time, give the value for each year with its own citation; give a percentage or difference only if you can work it out from the cited values. "
     "If the context does not contain the answer, reply exactly: Not found in the documents."
 )
 
@@ -105,6 +107,25 @@ def _grounded(value, ctx_vals):
     vals = list(ctx_vals)[:1500]
     return any(abs(abs(a - b) - value) < 0.0051 for a in vals for b in vals)
 
+def _repair(ans, chunks, question):
+    """If the model cited the wrong chunk number but every figure appears in some
+    retrieved chunk, re-attach the citations to the chunks that really contain them."""
+    nums = _numbers(strip_dates(CITE_N.sub("", ans)))
+    q_vals = _numbers(question)
+    chunk_vals = [_numbers(c["text"]) for c in chunks]
+    use = []
+    for v in sorted(nums):
+        if v in q_vals:
+            continue
+        hit = next((i for i, vals in enumerate(chunk_vals, 1) if v in vals), None)
+        if hit is None:
+            return None            # a figure is in no retrieved chunk: do not repair
+        if hit not in use:
+            use.append(hit)
+    if not use:
+        return None
+    text = re.sub(r"\s+([.,;])", r"\1", CITE_N.sub("", ans).strip())
+    return text + " " + " ".join(f"[{i}]" for i in sorted(use))
 
 # ---------- graph ----------
 class State(TypedDict, total=False):
@@ -188,6 +209,9 @@ def verify_node(state):
         bad = sorted(v for v in _numbers(strip_dates(CITE_N.sub("", ans)))
                      if not _grounded(v, ctx_vals))
         if bad:
+            fixed = _repair(ans, chunks, q)
+            if fixed:
+                return {"answer": fixed, "issues": []}
             issues.append(f"These numbers do not appear in the cited chunks: {bad}. "
                           "Use only figures written in the cited chunks.")
     return {"issues": issues}

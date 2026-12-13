@@ -1,0 +1,284 @@
+[
+  {
+    "id": "h01",
+    "type": "numeric",
+    "question": "What were American Express's total revenues net of interest expense in 2025?",
+    "gold": "$72,229 million",
+    "answer": "American Express's total revenues net of interest expense in 2025 were $72,229 million (AMEX FY2025 p.61).",
+    "seconds": 30.0,
+    "retrieved": [
+      "amex FY2025 p.78",
+      "amex FY2023 p.71",
+      "amex FY2024 p.76",
+      "amex FY2025 p.5",
+      "amex FY2025 p.61"
+    ],
+    "retrieval_hit": true,
+    "correct": true,
+    "citation_valid": true
+  },
+  {
+    "id": "h02",
+    "type": "numeric",
+    "question": "What was American Express's diluted earnings per share in 2025?",
+    "gold": "$15.38",
+    "answer": "$15.38 (HDFC FY2025 p.172)",
+    "seconds": 13.9,
+    "retrieved": [
+      "amex FY2025 p.14",
+      "amex FY2024 p.55",
+      "amex FY2025 p.58",
+      "amex FY2025 p.172",
+      "amex FY2025 p.4"
+    ],
+    "retrieval_hit": true,
+    "correct": true,
+    "citation_valid": false
+  },
+  {
+    "id": "h03",
+    "type": "numeric",
+    "question": "What were American Express's total assets at December 31, 2025?",
+    "gold": "$300,052 million",
+    "answer": "Not found in the documents.",
+    "seconds": 18.6,
+    "retrieved": [
+      "amex FY2025 p.141",
+      "amex FY2025 p.113",
+      "amex FY2023 p.134",
+      "amex FY2023 p.147",
+      "amex FY2024 p.144"
+    ],
+    "retrieval_hit": false,
+    "correct": false,
+    "citation_valid": null
+  },
+  {
+    "id": "h04",
+    "type": "factual",
+    "question": "What was American Express's return on average equity in 2025?",
+    "gold": "33.9%",
+    "answer": "Not found in the documents.",
+    "seconds": 13.6,
+    "retrieved": [
+      "amex FY2024 p.55",
+      "amex FY2025 p.58",
+      "amex FY2023 p.50",
+      "amex FY2025 p.7",
+      "amex FY2025 p.4"
+    ],
+    "retrieval_hit": false,
+    "correct": false,
+    "citation_valid": null
+  },
+  {
+    "id": "h05",
+    "type": "numeric",
+    "question": "What was American Express's total billed business in 2025?",
+    "gold": "$1,669.8 billion",
+    "answer": "Not found in the documents.",
+    "seconds": 12.1,
+    "retrieved": [
+      "amex FY2025 p.5",
+      "amex FY2025 p.4",
+      "amex FY2025 p.113",
+      "amex FY2024 p.15",
+      "amex FY2025 p.19"
+    ],
+    "retrieval_hit": false,
+    "correct": false,
+    "citation_valid": null
+  },
+  {
+    "id": "h06",
+    "type": "factual",
+    "question": "How many employees did American Express have at December 31, 2025?",
+    "gold": "approximately 76,800",
+    "answer": "American Express had approximately 76,800 employees as of December 31, 2025 (AMEX | FY2025 | p.24).",
+    "seconds": 13.8,
+    "retrieved": [
+      "amex FY2025 p.4",
+      "amex FY2024 p.3",
+      "amex FY2024 p.4",
+      "amex FY2025 p.24",
+      "amex FY2024 p.20"
+    ],
+    "retrieval_hit": true,
+    "correct": true,
+    "citation_valid": false
+  },
+  {
+    "id": "h07",
+    "type": "factual",
+    "question": "What was American Express's Common Equity Tier 1 capital ratio at December 31, 2025?",
+    "gold": "10.5%",
+    "answer": "American Express's Common Equity Tier 1 capital ratio at December 31, 2025 was 10.5%. (AMEX | FY2025 p.80)",
+    "seconds": 12.9,
+    "retrieved": [
+      "amex FY2024 p.55",
+      "amex FY2025 p.58",
+      "amex FY2025 p.165",
+      "amex FY2023 p.73",
+      "amex FY2025 p.80"
+    ],
+    "retrieval_hit": true,
+    "correct": true,
+    "citation_valid": false
+  },
+  {
+    "id": "h08",
+    "type": "multi_hop",
+    "question": "How did American Express's total revenues net of interest expense change from 2023 to 2025?",
+    "gold": "Rose from $60,515 million in 2023 to $72,229 million in 2025",
+    "answer": "From 2023 to 2025, American Express's total revenues net of interest expense increased by $1,275 million, or 17.5% (HDFC FY2025 p.78).",
+    "seconds": 26.5,
+    "retrieved": [
+      "amex FY2023 p.71",
+      "amex FY2025 p.78",
+      "amex FY2024 p.76",
+      "amex FY2025 p.61",
+      "amex FY2024 p.58"
+    ],
+    "retrieval_hit": true,
+    "correct": false,
+    "citation_valid": false
+  },
+  {
+    "id": "h09",
+    "type": "multi_hop",
+    "question": "How did American Express's diluted earnings per share change between 2024 and 2025?",
+    "gold": "Rose from $14.01 in 2024 to $15.38 in 2025",
+    "answer": "American Express's diluted earnings per share increased from $14.01 in 2024 to $15.38 in 2025, representing a growth rate of 10% (HDFC FY2025 p.14).",
+    "seconds": 17.9,
+    "retrieved": [
+      "amex FY2024 p.55",
+      "amex FY2025 p.14",
+      "amex FY2023 p.50",
+      "amex FY2024 p.155",
+      "amex FY2025 p.151"
+    ],
+    "retrieval_hit": true,
+    "correct": true,
+    "citation_valid": false
+  },
+  {
+    "id": "h10",
+    "type": "numeric",
+    "question": "What was HDFC Bank's profit after tax in FY2025?",
+    "gold": "₹67,347 crore",
+    "answer": "HDFC Bank's profit after tax in FY2025 was ₹67,347 crore (HDFC FY2025 p.5).",
+    "seconds": 19.5,
+    "retrieved": [
+      "hdfc FY2025 p.5",
+      "hdfc FY2025 p.203",
+      "hdfc FY2025 p.317",
+      "hdfc FY2025 p.39",
+      "hdfc FY2026 p.280"
+    ],
+    "retrieval_hit": true,
+    "correct": true,
+    "citation_valid": true
+  },
+  {
+    "id": "h11",
+    "type": "numeric",
+    "question": "What was HDFC Bank's balance sheet size at March 31, 2025?",
+    "gold": "₹39,10,199 crore",
+    "answer": "HDFC Bank’s balance sheet size at March 31, 2025 was ₹39,10,199 crore (HDFC FY2025 p.38).",
+    "seconds": 19.4,
+    "retrieved": [
+      "hdfc FY2026 p.44",
+      "hdfc FY2025 p.38",
+      "hdfc FY2025 p.369",
+      "hdfc FY2024 p.333",
+      "hdfc FY2025 p.413"
+    ],
+    "retrieval_hit": true,
+    "correct": true,
+    "citation_valid": true
+  },
+  {
+    "id": "h12",
+    "type": "factual",
+    "question": "What was HDFC Bank's cost to income ratio in FY2025?",
+    "gold": "40.5%",
+    "answer": "HDFC Bank's cost to income ratio in FY2025 was 40.5%. (HDFC FY2025 p.5)",
+    "seconds": 13.2,
+    "retrieved": [
+      "hdfc FY2026 p.535",
+      "hdfc FY2025 p.5",
+      "hdfc FY2025 p.241",
+      "hdfc FY2025 p.407",
+      "hdfc FY2024 p.197"
+    ],
+    "retrieval_hit": true,
+    "correct": true,
+    "citation_valid": true
+  },
+  {
+    "id": "h13",
+    "type": "factual",
+    "question": "How many employees did HDFC Bank have as at March 31, 2025?",
+    "gold": "2,14,521",
+    "answer": "2,14,552 employees (HDFC FY2025 p.525)",
+    "seconds": 18.1,
+    "retrieved": [
+      "hdfc FY2026 p.168",
+      "hdfc FY2026 p.577",
+      "hdfc FY2026 p.183",
+      "hdfc FY2025 p.54",
+      "hdfc FY2025 p.525"
+    ],
+    "retrieval_hit": true,
+    "correct": false,
+    "citation_valid": true
+  },
+  {
+    "id": "h14",
+    "type": "unanswerable",
+    "question": "What was Mastercard's net revenue in 2025?",
+    "gold": "NOT_FOUND",
+    "answer": "Not found in the documents.",
+    "seconds": 16.7,
+    "retrieved": [
+      "amex FY2025 p.5",
+      "amex FY2025 p.78",
+      "amex FY2023 p.58",
+      "amex FY2025 p.110",
+      "amex FY2025 p.65"
+    ],
+    "correct": true
+  },
+  {
+    "id": "h15",
+    "type": "unanswerable",
+    "question": "What was American Express's net income in 2031?",
+    "gold": "NOT_FOUND",
+    "answer": "Not found in the documents.",
+    "seconds": 14.9,
+    "retrieved": [
+      "amex FY2024 p.3",
+      "amex FY2023 p.3",
+      "amex FY2023 p.107",
+      "amex FY2025 p.113",
+      "amex FY2025 p.5"
+    ],
+    "correct": true
+  },
+  {
+    "id": "h16",
+    "type": "unanswerable",
+    "question": "What was HDFC Bank's market share in Japan?",
+    "gold": "NOT_FOUND",
+    "answer": "Not found in the documents.",
+    "seconds": 14.6,
+    "retrieved": [
+      "hdfc FY2024 p.516",
+      "hdfc FY2026 p.613",
+      "hdfc FY2025 p.36",
+      "hdfc FY2025 p.580",
+      "hdfc FY2025 p.455"
+    ],
+    "correct": true
+  }
+]
