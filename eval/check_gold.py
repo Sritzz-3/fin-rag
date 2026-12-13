@@ -1,11 +1,13 @@
 import json
 import re
+import sys
 import chromadb
 
+path = sys.argv[1] if len(sys.argv) > 1 else "eval/gold_set.jsonl"
 col = chromadb.PersistentClient(path="chroma_db").get_collection("fin_docs")
 NUM = re.compile(r"\d[\d,]*\.?\d*")
 
-for line in open("eval/gold_set.jsonl"):
+for line in open(path):
     q = json.loads(line)
     if q["answer"] == "NOT_FOUND":
         continue
@@ -17,4 +19,4 @@ for line in open("eval/gold_set.jsonl"):
     nums = [n for n in nums if not re.fullmatch(r"20\d\d", n)]  # ignore years
     missing = [n for n in nums if n not in page_text]
     status = "OK   " if not missing else "CHECK"
-    print(status, q["id"], f"p.{q['page']}", "missing:", missing or "-")
+    print(status, q["id"], f"{q['company']} p.{q['page']}", "missing:", missing or "-")
