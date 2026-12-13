@@ -1,0 +1,16 @@
+{"id":"h01","type":"numeric","question":"What were American Express's total revenues net of interest expense in 2025?","answer":"$72,229 million","accept_any":["72229","72.2 billion"],"company":"amex","year":2025,"page":61}
+{"id":"h02","type":"numeric","question":"What was American Express's diluted earnings per share in 2025?","answer":"$15.38","company":"amex","year":2025,"page":61}
+{"id":"h03","type":"numeric","question":"What were American Express's total assets at December 31, 2025?","answer":"$300,052 million","accept_any":["300052","300.1 billion"],"company":"amex","year":2025,"page":112}
+{"id":"h04","type":"factual","question":"What was American Express's return on average equity in 2025?","answer":"33.9%","company":"amex","year":2025,"page":61}
+{"id":"h05","type":"numeric","question":"What was American Express's total billed business in 2025?","answer":"$1,669.8 billion","accept_any":["1669.8","1.67 trillion"],"company":"amex","year":2025,"page":61}
+{"id":"h06","type":"factual","question":"How many employees did American Express have at December 31, 2025?","answer":"approximately 76,800","company":"amex","year":2025,"page":24}
+{"id":"h07","type":"factual","question":"What was American Express's Common Equity Tier 1 capital ratio at December 31, 2025?","answer":"10.5%","company":"amex","year":2025,"page":61}
+{"id":"h08","type":"multi_hop","question":"How did American Express's total revenues net of interest expense change from 2023 to 2025?","answer":"Rose from $60,515 million in 2023 to $72,229 million in 2025","company":"amex","year":2025,"page":61}
+{"id":"h09","type":"multi_hop","question":"How did American Express's diluted earnings per share change between 2024 and 2025?","answer":"Rose from $14.01 in 2024 to $15.38 in 2025","company":"amex","year":2025,"page":61}
+{"id":"h10","type":"numeric","question":"What was HDFC Bank's profit after tax in FY2025?","answer":"₹67,347 crore","company":"hdfc","year":2025,"page":5}
+{"id":"h11","type":"numeric","question":"What was HDFC Bank's balance sheet size at March 31, 2025?","answer":"₹39,10,199 crore","company":"hdfc","year":2025,"page":5}
+{"id":"h12","type":"factual","question":"What was HDFC Bank's cost to income ratio in FY2025?","answer":"40.5%","company":"hdfc","year":2025,"page":5}
+{"id":"h13","type":"factual","question":"How many employees did HDFC Bank have as at March 31, 2025?","answer":"2,14,521","company":"hdfc","year":2025,"page":9}
+{"id":"h14","type":"unanswerable","question":"What was Mastercard's net revenue in 2025?","answer":"NOT_FOUND","company":"none","year":0,"page":0}
+{"id":"h15","type":"unanswerable","question":"What was American Express's net income in 2031?","answer":"NOT_FOUND","company":"none","year":0,"page":0}
+{"id":"h16","type":"unanswerable","question":"What was HDFC Bank's market share in Japan?","answer":"NOT_FOUND","company":"none","year":0,"page":0}
