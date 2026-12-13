@@ -27,7 +27,18 @@ ALL_YEARS_HINT = re.compile(
 CITE_N = re.compile(r"\[(\d+)\]")
 NUM = re.compile(r"\d[\d,]*\.?\d*")
 YEAR = re.compile(r"(?:19|20)\d\d")
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+DATES = re.compile(
+    rf"(?:\b(?:{MONTHS})\s+\d{{1,2}}(?:st|nd|rd|th)?(?:,?\s*\d{{4}})?)"
+    rf"|(?:\b\d{{1,2}}(?:st|nd|rd|th)?\s+(?:{MONTHS})(?:,?\s*\d{{4}})?)"
+    r"|(?:\bFY\s?'?\d{2,4}\b)|(?:\bQ[1-4]\b)",
+    re.I,
+)
 
+
+def strip_dates(text):
+    """Remove dates like 'March 31, 2025', 'FY25' and 'Q3' before checking numbers."""
+    return DATES.sub(" ", text)
 
 # ---------- helpers ----------
 _years = None
@@ -151,7 +162,7 @@ def verify_node(state):
     good = [c for c in cited if 1 <= c <= len(chunks)]
     if good:
         ctx_vals = _numbers(" ".join(chunks[c - 1]["text"] for c in good)) | _numbers(q)
-        bad = sorted(v for v in _numbers(CITE_N.sub("", ans)) if not _grounded(v, ctx_vals))
+        bad = sorted(v for v in _numbers(strip_dates(CITE_N.sub("", ans))) if not _grounded(v, ctx_vals))
         if bad:
             issues.append(f"These numbers do not appear in the cited chunks: {bad}. "
                           "Use only figures written in the cited chunks.")
