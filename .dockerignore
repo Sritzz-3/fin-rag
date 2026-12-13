@@ -1,0 +1,8 @@
+.venv
+.venv_old
+.git
+data
+chroma_db
+eval/results
+logs
+__pycache__
