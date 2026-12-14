@@ -1,0 +1,42 @@
+{
+  "judge": "qwen2.5:7b via Ollama (local)",
+  "source": "eval/results/agent_k5_heldout_set.json",
+  "summary": {
+    "faithfulness": {
+      "mean": 1.0,
+      "scored": 2,
+      "of": 2
+    },
+    "answer_relevancy": {
+      "mean": 0.962,
+      "scored": 2,
+      "of": 2
+    },
+    "context_recall": {
+      "mean": 1.0,
+      "scored": 2,
+      "of": 2
+    },
+    "context_precision": {
+      "mean": 1.0,
+      "scored": 2,
+      "of": 2
+    }
+  },
+  "per_question": [
+    {
+      "id": "h01",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.986,
+      "context_recall": 1.0,
+      "context_precision": 1.0
+    },
+    {
+      "id": "h02",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.937,
+      "context_recall": 1.0,
+      "context_precision": 1.0
+    }
+  ]
+}

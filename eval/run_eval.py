@@ -34,7 +34,8 @@ for line in open(GOLD):
     row = {"id": q["id"], "type": q["type"], "question": q["question"],
            "gold": q["answer"], "answer": ans, "seconds": secs,
            "retrieved": [f"{c['meta']['company']} FY{c['meta']['year']} p.{c['meta']['page']}"
-                         for c in chunks]}
+                         for c in chunks],
+           "contexts": [c["text"] for c in chunks]}
 
     if q["answer"] == "NOT_FOUND":
         row["correct"] = refused
