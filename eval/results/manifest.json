@@ -1,0 +1,22 @@
+{
+  "fingerprint": "f2c79da1e7364e3e0aaf713f3005793bc173eaf5460908452bc269e867878477",
+  "written": "2026-12-14T08:15:56.974676+00:00",
+  "files": [
+    "eval/gold_set.jsonl",
+    "eval/heldout_set.jsonl",
+    "src/agent/__init__.py",
+    "src/agent/graph.py",
+    "src/ingestion/__init__.py",
+    "src/ingestion/chunk.py",
+    "src/ingestion/index.py",
+    "src/ingestion/inspect_pdf.py",
+    "src/ingestion/parse.py",
+    "src/rag/__init__.py",
+    "src/rag/naive.py",
+    "src/retrieval/__init__.py",
+    "src/retrieval/dense.py",
+    "src/retrieval/hybrid.py",
+    "src/retrieval/rerank.py",
+    "src/retrieval/smoke.py"
+  ]
+}
