@@ -90,7 +90,7 @@ What the held-out numbers show:
 
 | Faithfulness | Answer relevancy | Context recall | Context precision |
 |---|---|---|---|
-| pending | pending | pending | pending |
+| 0.92 | 0.95 | 0.92 | 0.71 |
 
 The judge is the same 7B model that wrote the answers, so scores are noisy and somewhat biased; a stronger judge through an API is the upgrade path. RAGAS faithfulness also cannot catch the failure type described below, because those answers are faithful to their sources.
 
