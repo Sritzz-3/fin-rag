@@ -55,7 +55,7 @@ flowchart TD
 
 Two question sets, both with answers copied from the PDFs and checked against the indexed pages:
 
-- **Development set** (`eval/gold_set.jsonl`): 18 HDFC questions (12 factual and numeric, 3 multi-hop, 3 unanswerable). The agent was tuned on it, so it is optimistic.
+- **Development set** (`eval/gold_set.jsonl`): 18 HDFC questions (13 factual and numeric, 2 multi-hop, 3 unanswerable). The agent was tuned on it, so it is optimistic.
 - **Held-out set** (`eval/heldout_set.jsonl`): 16 questions across both companies (13 answerable, 3 unanswerable, including a competitor that is named in the report but whose figures are not). Answers were written from the PDFs before the system ran on them, and the code was frozen with the git tag `heldout-frozen`. Fixes made afterwards (tag `v3-agent`) are tuned on it.
 
 Metrics are computed by code, with no LLM judge: **retrieval hit@5** (the answer's figures appear in the retrieved text; a lenient check), **answer correct** (the gold figures appear in the answer), **correct refusals** (unanswerable questions refused), and **valid citations** (the cited page contains the gold figure).
